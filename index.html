@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#FAF9F6">
+<title>Guia Cotidiano — Dicas de Rotina e Bem-Estar</title>
+<meta name="description" content="Organização, bem-estar e soluções práticas para o seu dia a dia.">
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#FAF9F6; --sand:#F3EFE6; --sand2:#E9E3D4; --ink:#26302B; --ink2:#4A554F; --sage:#4F7363; --sage-d:#3B5A4D; --line:#D9D2C1; --white:#fff;
+  --c1:#E0B83A; --c1t:#FFF4CC; --c1x:#6B5200;
+  --c2:#E08A3A; --c2t:#FFE6CF; --c2x:#7A3B00;
+  --c3:#C8452F; --c3t:#FBE0DC; --c3x:#8A1F12;
+  --c4:#5C1530; --c4t:#F0D9E0; --c4x:#5C1530;
+  --serif:Georgia,"Times New Roman",serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --tab:64px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);min-height:100vh;min-height:100dvh;overscroll-behavior-y:contain}
+button{font:inherit;color:inherit;touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer}
+a{color:var(--sage-d)}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;margin:0 0 .5em;font-weight:700}
+h1{font-size:1.75rem} h2{font-size:1.35rem} h3{font-size:1.1rem}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 14px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:700;font-size:1.15rem;color:var(--ink);background:none;border:0;padding:6px 4px;min-height:48px}
+.brand svg{width:26px;height:26px}
+.exit{min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--sand);font-size:.95rem;font-weight:600;white-space:nowrap}
+.exit:active{background:var(--sand2)}
+.fab{position:fixed;right:12px;bottom:calc(var(--tab) + 12px + env(safe-area-inset-bottom));z-index:25;min-height:52px;padding:0 18px;border-radius:999px;border:1px solid var(--sage-d);background:var(--sage);color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.fab:active{background:var(--sage-d)}
+
+main{max-width:720px;margin:0 auto;padding:18px 16px calc(var(--tab) + 96px + env(safe-area-inset-bottom))}
+.view h1:focus{outline:none}
+
+/* tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--white);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;min-height:var(--tab);border:0;background:none;font-size:.75rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink2);padding:4px 2px}
+.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-current="page"]{color:var(--sage-d);font-weight:700;box-shadow:inset 0 3px 0 var(--sage)}
+.tabs button:active{background:var(--sand)}
+
+/* components */
+.hero{background:var(--sand);border:1px solid var(--line);border-radius:18px;padding:22px 18px;margin-bottom:22px}
+.hero p{color:var(--ink2)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1px solid var(--sage-d);background:var(--sage);color:#fff;font-weight:600;text-decoration:none;text-align:center;margin:0 0 10px}
+.btn:active{background:var(--sage-d)}
+.btn.alt{background:var(--white);color:var(--ink);border-color:var(--line)}
+.btn.alt:active{background:var(--sand)}
+.btn.sm{min-height:48px;font-weight:500}
+.link{background:none;border:0;color:var(--sage-d);text-decoration:underline;min-height:48px;padding:0 6px;font-size:.95rem}
+.grid{display:grid;gap:12px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;width:100%}
+button.card{display:block}
+button.card:active{background:var(--sand)}
+.card h3{margin-bottom:.25em}
+.meta{font-size:.82rem;color:var(--ink2);margin:0}
+.kicker{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sage-d);font-weight:700;margin:0 0 4px}
+.note{background:var(--sand);border-left:4px solid var(--sage);border-radius:8px;padding:12px 14px;font-size:.93rem;color:var(--ink2);margin:0 0 16px}
+.sc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.sc a,.sc button{min-height:48px}
+.back{display:inline-flex;align-items:center;min-height:48px;background:none;border:0;color:var(--sage-d);font-weight:600;padding:0;margin-bottom:6px}
+.article p,.article li{font-size:1.05rem}
+.article ul,.article ol{padding-left:1.3em;margin:0 0 1em}
+.foot{font-size:.8rem;color:var(--ink2);text-align:center;margin-top:28px}
+
+/* quiz */
+.prog{height:6px;background:var(--sand2);border-radius:6px;overflow:hidden;margin:6px 0 18px}
+.prog i{display:block;height:100%;background:var(--sage)}
+.q{font-family:var(--serif);font-size:1.4rem;line-height:1.3;margin:6px 0 20px}
+.ans{display:grid;gap:10px}
+.ans button{min-height:58px;border-radius:14px;border:1.5px solid var(--sage);background:var(--white);font-weight:600;font-size:1.02rem;padding:10px 14px}
+.ans button:active{background:var(--sage);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;margin-top:14px}
+
+/* result */
+.band{border-radius:14px;padding:16px;margin-bottom:16px;border:2px solid}
+.band.l0{background:var(--sand);border-color:var(--sage);color:var(--ink)}
+.band.l1{background:var(--c1t);border-color:var(--c1);color:var(--c1x)}
+.band.l2{background:var(--c2t);border-color:var(--c2);color:var(--c2x)}
+.band.l3{background:var(--c3t);border-color:var(--c3);color:var(--c3x)}
+.band.l4{background:var(--c4t);border-color:var(--c4);color:var(--c4x)}
+.band h2{margin:0 0 .3em}
+.band p{margin:0;color:inherit}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0 4px}
+.scale div{text-align:center;font-size:.78rem;font-weight:700;padding:8px 2px;border-radius:8px;color:var(--ink2);background:var(--sand);border:2px solid var(--line)}
+.scale div.on{color:#fff;border-color:var(--ink);box-shadow:0 0 0 2px var(--bg)}
+.scale div.on:nth-child(1){background:#8A6A00}.scale div.on:nth-child(2){background:#A85A10}.scale div.on:nth-child(3){background:#A8301F}.scale div.on:nth-child(4){background:var(--c4)}
+.scale-note{font-size:.82rem;color:var(--ink2);margin:6px 0 16px}
+.signs{margin:0 0 16px;padding-left:1.2em}
+.signs li{margin-bottom:4px}
+
+/* quick */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{min-height:48px;padding:0 16px;border-radius:999px;border:1.5px solid var(--sage);background:var(--white);font-weight:600}
+.chip[aria-pressed="true"]{background:var(--sage);color:#fff}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:8px;border:1.5px solid}
+.tag.l1{background:var(--c1t);color:var(--c1x);border-color:var(--c1)}
+.tag.l2{background:var(--c2t);color:var(--c2x);border-color:var(--c2)}
+.tag.l3{background:var(--c3t);color:var(--c3x);border-color:var(--c3)}
+.tag.l4{background:var(--c4t);color:var(--c4x);border-color:var(--c4)}
+
+/* checklist */
+.ck{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;margin-bottom:8px;border:1px solid var(--line);border-radius:14px;background:var(--white);text-align:left}
+.ck .bx{flex:none;width:26px;height:26px;border:2px solid var(--sage);border-radius:7px;display:grid;place-items:center;color:#fff;font-weight:700}
+.ck[aria-checked="true"]{background:var(--sand)}
+.ck[aria-checked="true"] .bx{background:var(--sage)}
+.ck[aria-checked="true"] span.t{text-decoration:line-through;color:var(--ink2)}
+
+/* contacts */
+.ct{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;padding:10px 14px;margin-bottom:8px;border:1px solid var(--line);border-radius:14px;background:var(--white);text-decoration:none;color:var(--ink)}
+.ct b{font-size:1.2rem;font-family:var(--serif);color:var(--sage-d)}
+.ct small{display:block;color:var(--ink2);font-size:.85rem}
+.ct:active{background:var(--sand)}
+
+/* emergency */
+.emg{background:var(--c4t);border:2px solid var(--c4);border-radius:16px;padding:18px;margin-bottom:16px;color:var(--c4x)}
+.emg h1{color:var(--c4x)}
+.btn.em{background:var(--c4);border-color:var(--c4);font-size:1.1rem;min-height:58px}
+.copybox{background:var(--white);border:1px dashed var(--sage);border-radius:12px;padding:12px;font-size:.95rem;margin:8px 0;-webkit-user-select:text;user-select:text}
+
+/* overlay */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(38,48,43,.55);display:grid;place-items:center;padding:20px}
+.dlg{background:var(--bg);border-radius:18px;padding:22px;max-width:360px;width:100%}
+.weather{position:fixed;inset:0;z-index:99;background:linear-gradient(#5b9bd5,#9cc7ea);color:#fff;font-family:var(--sans);padding:60px 24px;text-align:center}
+.weather .t{font-size:5rem;font-weight:200}
+
+@media(min-width:720px){.fab{display:none}.tabs{position:static;border:0;max-width:720px;margin:0 auto;background:none}main{padding-bottom:40px}}
+.brand{white-space:nowrap}
+@media(max-width:719px){.top .exit{font-size:.8rem;padding:0 10px}.brand{font-size:1rem}.brand svg{width:22px;height:22px}}
+@media(prefers-reduced-motion:no-preference){.prog i{transition:width .2s}}
+@media(prefers-contrast:more){:root{--line:#8a8a80}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <button class="brand" data-go="home" aria-label="Guia Cotidiano — início">
+    <svg viewBox="0 0 32 32" fill="none" stroke="#4F7363" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 26C6 14 13 6 26 6c0 13-8 20-18 20"/><path d="M6 26 18 14"/></svg>
+    Guia Cotidiano
+  </button>
+  <button class="exit" id="exitTop">☁️ Previsão do Tempo</button>
+</header>
+
+<main id="main">
+
+<!-- INÍCIO -->
+<section class="view" id="v-home" data-tab="home">
+  <div class="hero">
+    <p class="kicker">Check-up da semana</p>
+    <h1 tabindex="-1">Como foi a sua semana?</h1>
+    <p>Alguns minutos para olhar com carinho para a sua rotina, o seu descanso e as suas relações.</p>
+    <button class="btn" data-go="termo">Fazer o check-up</button>
+  </div>
+  <h2>Para ler hoje</h2>
+  <div class="grid" id="artList"></div>
+  <p class="foot">Guia Cotidiano · conteúdo informativo, não substitui orientação profissional.</p>
+</section>
+
+<!-- ARTIGO -->
+<section class="view" id="v-article" data-tab="home" hidden>
+  <button class="back" data-go="home">← Voltar aos artigos</button>
+  <article class="article" id="artBody"></article>
+</section>
+
+<!-- TERMÔMETRO -->
+<section class="view" id="v-termo" data-tab="termo" hidden>
+  <p class="kicker">Termômetro da Rotina</p>
+  <h1 tabindex="-1">Como estão as suas relações?</h1>
+  <p class="note">Nada do que você responder é salvo ou enviado. Ao sair da página, trocar de aplicativo ou ficar um tempo sem tocar na tela, tudo é apagado.</p>
+  <p class="note">Nas perguntas, "ele" quer dizer seu parceiro, ex-parceiro ou outra pessoa com quem você convive. Responda no seu ritmo: não há resposta certa ou errada.</p>
+  <button class="card" data-act="startQuiz"><h3>Check-up guiado</h3><p class="meta">Uma pergunta por vez. Leva uns 5 minutos. Você pode parar quando quiser.</p></button>
+  <div style="height:12px"></div>
+  <button class="card" data-act="openQuick"><h3>Situações do dia a dia</h3><p class="meta">Toque em uma situação para entender o que ela significa e o que fazer.</p></button>
+  <div style="height:16px"></div>
+  <button class="link" data-act="goHelp">Preciso de ajuda agora</button>
+</section>
+
+<!-- QUIZ -->
+<section class="view" id="v-quiz" data-tab="termo" hidden>
+  <p class="meta" id="qCount" aria-live="polite"></p>
+  <div class="prog" aria-hidden="true"><i id="qBar"></i></div>
+  <h1 class="q" id="qText" tabindex="-1"></h1>
+  <div class="ans" id="qAns"></div>
+  <div class="row">
+    <button class="link" data-act="qBack" id="qBackBtn">← Voltar</button>
+    <button class="link" data-act="goHelp">Preciso de ajuda agora</button>
+    <button class="link" data-act="wipeHome">Encerrar e apagar</button>
+  </div>
+</section>
+
+<!-- EMERGÊNCIA -->
+<section class="view" id="v-emerg" data-tab="termo" hidden>
+  <div class="emg">
+    <h1 tabindex="-1">O que você descreveu é grave. Sua segurança vem primeiro.</h1>
+    <p>Se você está em perigo agora, <b>ligue 190</b>. Se não puder falar, peça ajuda a alguém por perto. Se puder, vá para um lugar com outras pessoas.</p>
+  </div>
+  <a class="btn em" href="tel:190">Ligar 190 — Polícia Militar</a>
+  <a class="btn em" href="tel:180">Ligar 180 — Central de Atendimento à Mulher</a>
+  <div id="waBlock"></div>
+  <button class="btn alt" data-go="mapa">Ver serviços perto de mim (Uberlândia)</button>
+  <div id="trustBlock1"></div>
+  <p class="note">As ligações ficam no histórico de chamadas do aparelho. Se for seguro, apague depois. Se você não puder, ligar mesmo assim ainda é a decisão certa.</p>
+  <div class="row">
+    <button class="link" data-act="emgContinue" id="emgCont">Continuar o check-up</button>
+    <button class="link" data-act="wipeHome">Apagar tudo e sair</button>
+  </div>
+</section>
+
+<!-- RESULTADO -->
+<section class="view" id="v-result" data-tab="termo" hidden>
+  <div id="resBody"></div>
+</section>
+
+<!-- BUSCA RÁPIDA -->
+<section class="view" id="v-quick" data-tab="termo" hidden>
+  <button class="back" data-go="termo">← Termômetro</button>
+  <h1 tabindex="-1">Situações do dia a dia</h1>
+  <p class="note">Nada é salvo ou enviado. Não há campo de digitação de propósito: o teclado do celular pode guardar o que é escrito.</p>
+  <div id="quickChips"></div>
+  <div id="quickOut" aria-live="polite"></div>
+</section>
+
+<!-- MAPA -->
+<section class="view" id="v-mapa" data-tab="mapa" hidden>
+  <p class="kicker">Mapa de Serviços · Uberlândia</p>
+  <h1 tabindex="-1">Serviços da cidade</h1>
+  <p class="note">Esta página não pede sua localização e não abre aplicativos de mapa, para não deixar rastro. Os endereços aparecem como texto.</p>
+  <div class="chips" id="mapFilters" role="group" aria-label="Filtrar por tipo"></div>
+  <div id="mapList"></div>
+</section>
+
+<!-- CHECKLIST -->
+<section class="view" id="v-check" data-tab="check" hidden>
+  <p class="kicker">Checklist Prático</p>
+  <h1 tabindex="-1">Documentos e mala de emergência</h1>
+  <p>Organizar o essencial com antecedência ajuda em qualquer imprevisto. Marque o que já está separado.</p>
+  <div class="prog" aria-hidden="true"><i id="ckBar"></i></div>
+  <p class="meta" id="ckCount" aria-live="polite"></p>
+  <div id="ckList"></div>
+  <p class="note">Guarde a mala fora de casa, com uma pessoa de confiança, ou num lugar que só você conheça. O que você marcar aqui <b>não é salvo</b>: ao sair, a lista volta ao início.</p>
+  <button class="btn alt sm" data-act="ckClear">Limpar marcações</button>
+</section>
+
+<!-- CONTATOS -->
+<section class="view" id="v-contatos" data-tab="contatos" hidden>
+  <p class="kicker">Contatos Úteis</p>
+  <h1 tabindex="-1">Números que valem salvar na memória</h1>
+  <p>Toque para ligar. Todos são gratuitos.</p>
+  <div id="ctList"></div>
+  <div id="trustBlock2"></div>
+  <p class="foot">Confirme sempre os números em fontes oficiais.</p>
+</section>
+
+</main>
+
+<button class="fab" id="exitFab">☁️ Previsão do Tempo</button>
+
+<nav class="tabs" aria-label="Principal">
+  <button data-go="home" data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Início</button>
+  <button data-go="termo" data-t="termo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 014 0v10a4 4 0 11-4 0z"/></svg>Termômetro</button>
+  <button data-go="mapa" data-t="mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 00-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Mapa</button>
+  <button data-go="check" data-t="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Checklist</button>
+  <button data-go="contatos" data-t="contatos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z"/></svg>Contatos</button>
+</nav>
+
+<div class="ov" id="idle" hidden role="alertdialog" aria-modal="true" aria-labelledby="idleT">
+  <div class="dlg">
+    <h2 id="idleT">Ainda aí?</h2>
+    <p>Por segurança, esta página será limpa em instantes.</p>
+    <button class="btn" id="idleOk">Ainda estou aqui</button>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= CONFIG ================= */
+var EXIT_URL = 'https://www.google.com/search?q=previs%C3%A3o+do+tempo';
+var EXIT_SIMULATED = false;        // true = tela de clima simulada (apenas demonstração)
+var IDLE_WARN_MS = 60000, IDLE_RESET_MS = 90000;
+
+/* ================= DADOS ================= */
+// Contatos: PM, Mulher etc. Confirmar números em fontes oficiais antes de publicar.
+var WA180_TXT = '(61) 9610-0180', WA180_LINK = 'https://wa.me/5561996100180';
+
+var ARTICLES = [
+ {id:'mercado',t:'A lista de mercado que realmente funciona',tag:'Organização',min:3,
+  b:'<p>Quem vai ao mercado sem lista costuma gastar mais e esquecer o essencial. O segredo está em organizar por <b>corredores</b>, não por vontade.</p><ol><li>Olhe a geladeira e a despensa antes de sair.</li><li>Divida a lista em: hortifrúti, laticínios, mercearia, limpeza.</li><li>Planeje três refeições-base e some o que faltar.</li><li>Leve só o valor previsto e confira o total no caixa.</li></ol><p>Dica extra: fotografe a despensa e use a imagem como lembrete na hora de comprar.</p>'},
+ {id:'sono',t:'Cinco hábitos simples para dormir melhor',tag:'Bem-estar',min:4,
+  b:'<p>Um bom sono não depende de grandes mudanças, e sim de pequenas repetições.</p><ul><li><b>Horário parecido</b> para deitar e acordar, mesmo no fim de semana.</li><li><b>Luz baixa</b> na última hora do dia e menos telas.</li><li><b>Cafeína</b> só até o começo da tarde.</li><li>Um <b>ritual curto</b>: banho morno, alongamento, leitura leve.</li><li>Quarto fresco, escuro e silencioso.</li></ul><p>Se o cansaço persistir por semanas, vale conversar com um profissional de saúde.</p>'},
+ {id:'docs',t:'Organize seus documentos em 30 minutos',tag:'Organização',min:4,
+  b:'<p>Saber onde estão seus documentos poupa tempo e preocupação. Comece por uma pasta simples.</p><ul><li>RG, CPF, certidão de nascimento ou casamento.</li><li>Comprovante de residência e de renda.</li><li>Cartão de vacina, receitas e exames.</li><li>Documentos dos filhos.</li></ul><p>Tire fotos nítidas e guarde cópias em papel num envelope. Revise a cada seis meses.</p>'},
+ {id:'manha',t:'Uma rotina de manhã sem correria',tag:'Rotina',min:3,
+  b:'<p>A manhã pode ser mais leve com três ajustes: deixe a roupa e a bolsa prontas na noite anterior, beba um copo de água ao levantar e reserve dez minutos só para você, antes de olhar o celular.</p><p>Comece com um hábito por semana. Mudanças pequenas se mantêm por mais tempo.</p>'},
+ {id:'financas',t:'Planilha de gastos: o básico que ajuda',tag:'Finanças',min:5,
+  b:'<p>Anotar os gastos não é sobre cortar tudo, é sobre enxergar para onde o dinheiro vai.</p><ol><li>Liste o que entra no mês.</li><li>Separe os gastos fixos: moradia, contas, transporte.</li><li>Anote os variáveis durante duas semanas.</li><li>Defina uma pequena reserva, mesmo que seja pouco.</li></ol><p>Uma regra simples: tente guardar um valor logo que o dinheiro entrar, em vez de esperar sobrar.</p>'},
+ {id:'digital',t:'Seu celular em dia: privacidade e segurança',tag:'Tecnologia',min:5,
+  b:'<p>O celular guarda muito da nossa vida. Alguns cuidados ajudam a mantê-lo seguro.</p><ul><li><b>Senha forte</b>, que só você saiba, e bloqueio de tela ativo.</li><li>Revise de tempos em tempos quais <b>aplicativos</b> estão instalados e que permissões eles têm (localização, microfone, câmera).</li><li>Desconfie de aplicativos que você não instalou.</li><li>Em <b>Configurações da conta</b>, veja quais aparelhos estão conectados.</li><li>Use a <b>aba anônima</b> para pesquisas pessoais. Ela não guarda o histórico, mas não torna você invisível.</li><li>Se precisar limpar o histórico, apague <b>apenas</b> as páginas que quiser, em vez de tudo. Um histórico totalmente vazio chama atenção.</li><li>O teclado pode guardar palavras que você digita. Em Configurações, é possível apagar o dicionário pessoal.</li><li>Ligações e conversas também ficam registradas. Saiba como apagá-las no seu aparelho.</li></ul><p>Em caso de dúvida sobre a segurança do seu aparelho, procure um serviço de assistência de confiança.</p>'}
+];
+
+var QS = [
+ {id:'w1',l:0,t:'Nesta semana, você sentiu mais cansaço do que o normal?'},
+ {id:'w2',l:0,t:'Você tem conseguido reservar um tempo só para você?'},
+ {id:'c1',l:1,t:'Ele faz piadas ou comentários que te ofendem e depois diz que é "só brincadeira"?',s:'Piadas ou comentários ofensivos'},
+ {id:'c2',l:1,t:'Ele usa chantagem emocional para conseguir o que quer?',s:'Chantagem emocional'},
+ {id:'c3',l:1,t:'Ele mente com frequência ou esconde coisas importantes de você?',s:'Mentiras frequentes'},
+ {id:'c4',l:1,t:'Ele tem ciúme excessivo de você, das suas amizades ou do seu trabalho?',s:'Ciúme excessivo'},
+ {id:'c5',l:1,t:'Ele diminui o que você faz ou diz que você não é capaz?',s:'Desqualificação'},
+ {id:'c6',l:1,t:'Ele te humilha ou faz deboche de você, sozinha ou na frente de outras pessoas?',s:'Humilhação e deboche'},
+ {id:'a1',l:2,t:'Ele te intimida com gestos, gritos ou olhares que dão medo?',s:'Intimidação'},
+ {id:'a2',l:2,t:'Ele soca a parede, bate na mesa ou quebra objetos quando está nervoso?',s:'Socar paredes ou quebrar objetos'},
+ {id:'a3',l:2,t:'Ele controla a sua rotina: horários, aonde você vai, com quem fala?',s:'Controle da rotina'},
+ {id:'a4',l:2,t:'Ele mexe no seu celular, exige suas senhas ou lê as suas mensagens?',s:'Violência digital: celular e senhas'},
+ {id:'a5',l:2,t:'Ele acompanha a sua localização ou manda mensagens e liga sem parar para saber onde você está?',s:'Violência digital: monitoramento e localização'},
+ {id:'a6',l:2,t:'Ele controla as suas redes sociais ou usa as redes para te vigiar ou te expor?',s:'Violência digital: redes sociais'},
+ {id:'a7',l:2,t:'Ele proíbe você de trabalhar, estudar, sair ou de usar certas roupas?',s:'Proibições'},
+ {id:'a8',l:2,t:'Ele tenta te afastar de familiares e amigas?',s:'Isolamento'},
+ {id:'a9',l:2,t:'Ele controla o seu dinheiro ou te impede de ter dinheiro próprio?',s:'Controle financeiro'},
+ {id:'a10',l:2,t:'Ele faz ameaças, como te deixar, tirar os filhos ou expor algo seu?',s:'Ameaças'},
+ {id:'p1',l:3,t:'Ele já te empurrou ou te chacoalhou?',s:'Empurrões ou chacoalhões'},
+ {id:'p2',l:3,t:'Ele já apertou o seu braço ou te segurou com força, a ponto de doer?',s:'Apertões que causam dor'},
+ {id:'p3',l:3,t:'Ele já te deu tapas ou jogou objetos em você?',s:'Tapas ou objetos arremessados'},
+ {id:'p4',l:3,t:'Ele já te deu socos ou chutes?',s:'Socos ou chutes'},
+ {id:'e1',l:4,t:'Ele já te ameaçou com arma, faca ou outro objeto, ou disse que vai te matar?',s:'Ameaça com arma ou de morte'},
+ {id:'e2',l:4,t:'Ele já te forçou a ter relações sexuais ou a fazer algo sexual que você não queria?',s:'Violência sexual'},
+ {id:'e3',l:4,t:'Ele já apertou o seu pescoço ou te sufocou?',s:'Estrangulamento ou sufocamento'},
+ {id:'e4',l:4,t:'Ele já tentou tirar a sua vida, ou você sente que a sua vida corre perigo?',s:'Tentativa contra a vida'}
+];
+var LV = {
+ 0:{n:'Nenhum sinal marcado',cls:'l0',h:'Você não marcou nenhum sinal',p:'Se algo ainda te incomoda, confie nessa sensação. Conversar com alguém de confiança ou com um serviço de apoio pode ajudar a entender melhor.'},
+ 1:{n:'Cuidado',cls:'l1',h:'Faixa de Cuidado',p:'Há sinais de desrespeito e controle emocional. Isso não é normal e costuma aumentar com o tempo. Vale conversar com alguém de confiança e observar como a situação evolui.'},
+ 2:{n:'Alerta',cls:'l2',h:'Faixa de Alerta',p:'Há sinais de controle, intimidação ou ameaça. Isso já é violência, mesmo sem agressão física. É um bom momento para buscar orientação e pensar em um plano de segurança.'},
+ 3:{n:'Perigo',cls:'l3',h:'Faixa de Perigo',p:'Há agressões físicas. A violência tende a se repetir e a ficar mais grave. Procure ajuda e organize um plano de segurança o quanto antes.'},
+ 4:{n:'Emergência',cls:'l4',h:'Faixa de Emergência',p:'Você relatou situações de risco de vida. Sua segurança é a prioridade. Procure ajuda imediata e, se estiver em perigo agora, ligue 190.'}
+};
+
+var QUICK = [
+ {id:'celular',g:'No celular',c:'celular',l:2,t:'Ele mexe no meu celular ou exige minhas senhas',d:'Vigiar mensagens e exigir senhas é controle e violência digital, mesmo quando é justificado como ciúme ou cuidado.',o:'Você tem direito à sua privacidade. Troque as senhas quando for seguro e desconfie de aplicativos que você não instalou. Se trocar tudo de uma vez puder gerar conflito, avalie o momento.'},
+ {id:'loc',g:'No celular',c:'localização',l:2,t:'Ele acompanha onde eu estou ou exige que eu mande a localização',d:'Monitorar o tempo todo onde você está é uma forma de controle. Compartilhamentos de localização podem estar ativos sem você perceber.',o:'Veja nas configurações do celular quem tem acesso à sua localização. Se achar que há monitoramento, procure apoio antes de desligar, pois ele pode perceber.'},
+ {id:'amigas',g:'No dia a dia',c:'amigas',l:2,t:'Ele me afasta de amigas e família',d:'O isolamento deixa a pessoa mais dependente e mais vulnerável. É um sinal comum em relacionamentos abusivos.',o:'Mantenha ao menos um contato de confiança, mesmo que seja só por mensagens curtas. Esse apoio faz diferença em um momento de crise.'},
+ {id:'dinheiro',g:'No dia a dia',c:'dinheiro',l:2,t:'Ele controla o meu dinheiro',d:'Controlar o dinheiro, esconder informações ou impedir que você trabalhe é violência patrimonial.',o:'Se possível, guarde cópias de documentos e anote informações sobre renda e bens. A Defensoria Pública pode orientar sobre direitos.'},
+ {id:'roupas',g:'No dia a dia',c:'roupas',l:2,t:'Ele decide as roupas que posso usar',d:'Decidir como você se veste ou proibir certas roupas é controle sobre o seu corpo e a sua liberdade.',o:'Isso não é cuidado nem amor. Registrar o que acontece, em local seguro, pode ajudar você a ver o padrão.'},
+ {id:'hum',g:'Nas palavras',c:'humilhação',l:1,t:'Ele me humilha ou faz piadas sobre mim',d:'Humilhação e deboche constantes desgastam a autoestima e preparam o terreno para formas mais graves de violência.',o:'Você não precisa aceitar. Falar com alguém de confiança ou com o 180 ajuda a perceber que isso não é normal.'},
+ {id:'parede',g:'Medo',c:'parede',l:2,t:'Ele soca a parede ou quebra objetos',d:'Mostrar força contra objetos é intimidação: o recado é "olha o que eu posso fazer".',o:'Observe se isso está ficando mais frequente ou mais forte. Pense em um lugar seguro para ir e em quem pode ajudar.'},
+ {id:'empurrao',g:'No corpo',c:'empurrão',l:3,t:'Ele me empurra ou me segura com força',d:'Qualquer agressão física, mesmo "leve", é violência e tende a se repetir e a se agravar.',o:'Procure ajuda: 180, DEAM ou serviço de saúde. Se houver lesão, procure atendimento e peça que seja registrado.'},
+ {id:'arma',g:'Medo',c:'ameaça',l:4,t:'Ele me ameaçou com arma ou disse que vai me matar',d:'Ameaças de morte e uso de armas indicam risco alto à sua vida e devem ser levados a sério.',o:'Se estiver em perigo agora, ligue 190. Sua segurança vem primeiro. Procure um lugar seguro e avise alguém de confiança.'}
+];
+
+// Mapa de serviços — Uberlândia. DEAM: dados informados pela parceria. Demais: validar antes da publicação.
+var SERVICES = [
+ {k:'deam',cat:'DEAM',n:'DEAM / Casa da Mulher',a:'Avenida Nicomedes Alves dos Santos, 727 — Bairro Lídice',h:'Segunda a sexta, 8h às 18h',tel:'(34) 3231-3756',telRaw:'+553432313756',e:'casadamulher@uberlandia.mg.gov.br'},
+ {k:'cras',cat:'CRAS/CREAS',n:'CRAS e CREAS',a:'Endereço da unidade mais próxima: ligue ou consulte a Prefeitura.',h:'Dados em validação',v:1},
+ {k:'casa',cat:'Casa de Acolhimento',n:'Casa de Acolhimento',a:'O endereço não é divulgado, por segurança. O acesso é feito por encaminhamento: ligue 180 ou procure a DEAM ou o CREAS.',h:'Acesso por encaminhamento. Ligue 180 para orientação.',v:1},
+ {k:'def',cat:'Defensoria Pública',n:'Defensoria Pública',a:'Endereço em validação.',h:'Dados em validação',v:1}
+];
+var CATS = ['Todos','DEAM','CRAS/CREAS','Casa de Acolhimento','Defensoria Pública'];
+
+var CHECK = [
+ 'RG e CPF (originais e cópias)','Certidões de nascimento e de casamento (sua e dos filhos)','Dinheiro em espécie e cartão','Chaves da casa, do carro e uma cópia extra','Remédios de uso contínuo e receitas','Telefones importantes escritos em papel','Roupas para alguns dias (sua e dos filhos)','Comprovantes: residência, renda, boletins e laudos'
+];
+
+var CONTACTS = [
+ {n:'192',d:'SAMU — emergências de saúde'},
+ {n:'193',d:'Bombeiros'},
+ {n:'190',d:'Polícia Militar'},
+ {n:'199',d:'Defesa Civil'},
+ {n:'180',d:'Central de Atendimento à Mulher'},
+ {n:'100',d:'Disque Direitos Humanos'},
+ {n:'188',d:'CVV — apoio emocional'}
+];
+
+/* ================= ESTADO (somente memória) ================= */
+var S;
+function fresh(){ return {view:'home',qi:0,ans:{},quizOn:false,quick:null,check:{},cat:'Todos',art:null,exiting:false}; }
+S = fresh();
+
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function dirty(){ return S.view!=='home' || Object.keys(S.ans).length>0 || Object.keys(S.check).length>0 || S.quick; }
+
+/* ================= NAVEGAÇÃO (sem histórico) ================= */
+var TABOF = {home:'home',article:'home',termo:'termo',quiz:'termo',emerg:'termo',result:'termo',quick:'termo',mapa:'mapa',check:'check',contatos:'contatos'};
+function show(v){
+  S.view=v;
+  $$('.view').forEach(function(s){ s.hidden = (s.id!=='v-'+v); });
+  $$('.tabs button').forEach(function(b){ if(b.dataset.t===TABOF[v]) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  window.scrollTo(0,0);
+  var h=$('#v-'+v+' h1'); if(h){ try{h.focus({preventScroll:true});}catch(e){} }
+  if(v==='emerg'||v==='result'||v==='contatos') renderTrust();
+  if(v==='mapa') renderMap();
+  if(v==='check') renderCheck();
+  if(v==='quick') renderQuick();
+  activity();
+}
+
+function wipe(){
+  S = fresh();
+  $('#qAns').innerHTML=''; $('#qText').textContent=''; $('#resBody').innerHTML=''; $('#quickOut').innerHTML=''; $('#artBody').innerHTML='';
+  $('#idle').hidden=true;
+}
+function wipeHome(){ wipe(); show('home'); }
+
+/* ================= RENDER ================= */
+function renderHome(){
+  $('#artList').innerHTML = ARTICLES.map(function(a){
+    return '<button class="card" data-art="'+a.id+'"><p class="kicker">'+a.tag+'</p><h3>'+a.t+'</h3><p class="meta">'+a.min+' min de leitura</p></button>';
+  }).join('');
+}
+function openArt(id){
+  var a=ARTICLES.filter(function(x){return x.id===id;})[0]; if(!a) return;
+  $('#artBody').innerHTML='<p class="kicker">'+a.tag+' · '+a.min+' min</p><h1 tabindex="-1">'+a.t+'</h1>'+a.b;
+  show('article');
+}
+
+/* Termômetro */
+function startQuiz(){ S.ans={}; S.qi=0; S.quizOn=true; renderQ(); show('quiz'); }
+function renderQ(){
+  if(S.qi>=QS.length){ return showResult(); }
+  var q=QS[S.qi];
+  $('#qCount').textContent='Pergunta '+(S.qi+1)+' de '+QS.length;
+  $('#qBar').style.width=((S.qi)/QS.length*100)+'%';
+  $('#qText').textContent=q.t;
+  $('#qAns').innerHTML=['Não acontece','Às vezes','Sim, acontece'].map(function(l,i){return '<button data-ans="'+['n','a','s'][i]+'">'+l+'</button>';}).join('');
+  $('#qBackBtn').hidden = S.qi===0;
+  var h=$('#qText'); try{h.focus({preventScroll:true});}catch(e){}
+}
+function answer(v){
+  var q=QS[S.qi]; S.ans[q.id]=v; S.qi++;
+  if(q.l===4 && v!=='n'){ $('#emgCont').hidden=false; show('emerg'); return; }
+  renderQ();
+}
+function ceilingLevel(){
+  var m=0; QS.forEach(function(q){ if(q.l>0 && S.ans[q.id] && S.ans[q.id]!=='n' && q.l>m) m=q.l; }); return m;
+}
+function showResult(){
+  S.quizOn=false;
+  var lv=ceilingLevel(), L=LV[lv];
+  var signs=QS.filter(function(q){return q.l>0 && S.ans[q.id] && S.ans[q.id]!=='n';});
+  var nxt = lv>=3
+    ? '<a class="btn" href="tel:180">Ligar 180</a><a class="btn" href="tel:190">Ligar 190 (se houver perigo agora)</a>'
+    : '<a class="btn" href="tel:180">Falar com o 180</a>';
+  var html='<p class="kicker">Resultado do check-up</p><h1 tabindex="-1">Seu resultado</h1>'
+   +'<div class="band '+L.cls+'"><h2>'+L.h+'</h2><p>'+L.p+'</p></div>'
+   +'<div class="scale" aria-hidden="true">'+[1,2,3,4].map(function(n){return '<div class="'+(n===lv?'on':'')+'">'+LV[n].n+'</div>';}).join('')+'</div>'
+   +'<p class="scale-note">O resultado considera o <b>sinal mais grave</b> que você marcou, e não uma soma. Em geral, a violência tende a aumentar com o tempo. Em casos extremos, pode terminar em feminicídio, por isso os sinais devem ser levados a sério.</p>';
+  if(signs.length){
+    html+='<h2>Sinais que você marcou</h2><ul class="signs">'+signs.map(function(q){return '<li>'+q.s+(S.ans[q.id]==='a'?' <span class="meta">(às vezes)</span>':'')+'</li>';}).join('')+'</ul>';
+  }
+  html+='<p><b>Nenhuma forma de violência é normal. Você não está sozinha.</b></p>'
+   +'<h2>Próximos passos</h2>'+nxt
+   +'<button class="btn alt" data-go="mapa">Serviços em Uberlândia</button>'
+   +'<button class="btn alt" data-go="check">Preparar documentos e mala</button>'
+   +'<div id="trustBlock3"></div>'
+   +'<p class="note">Este resultado é uma orientação e não substitui o atendimento de profissionais.</p>'
+   +'<button class="btn alt" data-act="wipeHome">Limpar respostas agora</button>';
+  $('#resBody').innerHTML=html;
+  show('result');
+}
+
+/* Bloco "pessoa de confiança" e WhatsApp 180 */
+var TRUST_MSG='Oi! Pode me ligar quando puder? Preciso conversar. Se eu pedir "aquela receita de bolo", é um código: quer dizer que preciso de ajuda.';
+function trustHTML(){
+  return '<h2>Avise uma pessoa de confiança</h2><p>Escolha alguém que você sabe que vai ajudar. Mensagem sugerida:</p><div class="copybox">'+TRUST_MSG+'</div><button class="btn alt sm" data-act="copyTrust">Copiar mensagem</button><p class="meta" id="copyMsg" aria-live="polite"></p><p class="meta">Depois de colar, copie outra palavra qualquer para trocar o que ficou guardado na área de transferência.</p>';
+}
+function waHTML(){
+  return '<div class="card" style="margin-bottom:10px"><h3>WhatsApp do 180</h3><p class="meta">Número: '+WA180_TXT+'. Abrir o WhatsApp cria uma conversa visível no seu aparelho. Apague a conversa depois, se for seguro.</p><a class="btn alt sm" href="'+WA180_LINK+'" rel="noopener noreferrer">Abrir conversa no WhatsApp</a></div>';
+}
+function renderTrust(){
+  var a=$('#trustBlock1'), b=$('#trustBlock2'), c=$('#trustBlock3'), w=$('#waBlock');
+  if(a) a.innerHTML=trustHTML();
+  if(w) w.innerHTML=waHTML();
+  if(c) c.innerHTML=waHTML()+trustHTML();
+  if(b) b.innerHTML=trustHTML();
+}
+function copyTrust(){
+  var m=$('#copyMsg');
+  function ok(){ if(m) m.textContent='Mensagem copiada.'; }
+  function no(){ if(m) m.textContent='Não foi possível copiar. Selecione o texto acima e copie manualmente.'; }
+  try{ navigator.clipboard.writeText(TRUST_MSG).then(ok,no); }catch(e){ no(); }
+}
+
+/* Busca rápida (só chips) */
+function renderQuick(){
+  var groups={}; QUICK.forEach(function(q){(groups[q.g]=groups[q.g]||[]).push(q);});
+  $('#quickChips').innerHTML=Object.keys(groups).map(function(g){
+    return '<p class="kicker" style="margin-top:12px">'+g+'</p><div class="chips">'+groups[g].map(function(q){
+      return '<button class="chip" data-q="'+q.id+'" aria-pressed="'+(S.quick===q.id)+'">'+q.c+'</button>';}).join('')+'</div>';
+  }).join('');
+  var q=QUICK.filter(function(x){return x.id===S.quick;})[0], out=$('#quickOut');
+  if(!q){ out.innerHTML=''; return; }
+  var L=LV[q.l];
+  out.innerHTML='<div class="card"><span class="tag l'+q.l+'">'+L.n+'</span><h3>'+q.t+'</h3><p>'+q.d+'</p><p><b>O que fazer:</b> '+q.o+'</p>'
+   +(q.l>=3?'<a class="btn" href="tel:'+(q.l===4?'190':'180')+'">Ligar '+(q.l===4?'190':'180')+'</a>':'<a class="btn alt sm" href="tel:180">Falar com o 180</a>')+'</div>';
+}
+
+/* Mapa */
+function renderMap(){
+  $('#mapFilters').innerHTML=CATS.map(function(c){return '<button class="chip" data-cat="'+c+'" aria-pressed="'+(S.cat===c)+'">'+c+'</button>';}).join('');
+  $('#mapList').innerHTML=SERVICES.filter(function(s){return S.cat==='Todos'||s.cat===S.cat;}).map(function(s){
+    return '<div class="card" style="margin-bottom:10px"><p class="kicker">'+s.cat+'</p><h3>'+s.n+'</h3><p style="margin:0 0 4px">'+s.a+'</p><p class="meta">'+s.h+'</p>'
+    +(s.tel?'<a class="btn alt sm" style="margin-top:10px" href="tel:'+s.telRaw+'">Ligar '+s.tel+'</a><p class="meta">'+s.e+'</p>':'<p class="meta" style="margin-top:6px">Para confirmar endereço e telefone, ligue 180.</p>')+'</div>';
+  }).join('');
+}
+
+/* Checklist */
+function renderCheck(){
+  var n=0;
+  $('#ckList').innerHTML=CHECK.map(function(t,i){ var on=!!S.check[i]; if(on) n++;
+    return '<button class="ck" role="checkbox" aria-checked="'+on+'" data-ck="'+i+'"><span class="bx" aria-hidden="true">'+(on?'✓':'')+'</span><span class="t">'+t+'</span></button>';}).join('');
+  $('#ckBar').style.width=(n/CHECK.length*100)+'%';
+  $('#ckCount').textContent=n+' de '+CHECK.length+' itens separados';
+}
+
+/* Contatos */
+function renderContacts(){
+  $('#ctList').innerHTML=CONTACTS.map(function(c){return '<a class="ct" href="tel:'+c.n+'"><span><b>'+c.n+'</b><small>'+c.d+'</small></span><span aria-hidden="true">📞</span></a>';}).join('');
+}
+
+/* ================= SAÍDA RÁPIDA ================= */
+function quickExit(){
+  if(S.exiting) return; S.exiting=true;
+  clearTimeout(t1); clearTimeout(t2);
+  wipe(); S.exiting=true;
+  document.title='Tempo Agora — Previsão do Tempo';
+  if(EXIT_SIMULATED){
+    document.body.innerHTML='<div class="weather"><p>Uberlândia, MG</p><div class="t">27°</div><p>Parcialmente nublado</p><p>Máx 31° · Mín 19°</p></div>';
+    return;
+  }
+  document.body.innerHTML='';
+  location.replace(EXIT_URL);
+}
+var lastEsc=0;
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){ var n=Date.now(); if(n-lastEsc<700) quickExit(); lastEsc=n; }
+});
+$('#exitTop').addEventListener('click',quickExit);
+$('#exitFab').addEventListener('click',quickExit);
+
+/* ================= PROTEÇÕES DE SESSÃO ================= */
+// Ao sair/ocultar: apaga tudo e deixa a fachada na tela (para o seletor de apps recentes).
+document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden'&&!S.exiting){ wipeHome(); } });
+window.addEventListener('pagehide',function(){ if(!S.exiting) wipeHome(); });
+window.addEventListener('pageshow',function(e){ if(e.persisted){ wipeHome(); } });
+window.addEventListener('unload',function(){}); // desencoraja o cache de "voltar/avançar"
+
+var t1,t2;
+function activity(){
+  if(S.exiting) return;
+  if(!$('#idle').hidden) return;
+  clearTimeout(t1); clearTimeout(t2);
+  if(!dirty()) return;
+  t1=setTimeout(function(){ if(dirty()){ $('#idle').hidden=false; try{$('#idleOk').focus();}catch(e){} } },IDLE_WARN_MS);
+  t2=setTimeout(function(){ wipeHome(); },IDLE_RESET_MS);
+}
+['pointerdown','keydown','touchstart','scroll'].forEach(function(ev){ window.addEventListener(ev,activity,{passive:true,capture:true}); });
+$('#idleOk').addEventListener('click',function(){ $('#idle').hidden=true; activity(); });
+// foco preso no aviso (só há um botão)
+$('#idle').addEventListener('keydown',function(e){ if(e.key==='Tab'){ e.preventDefault(); $('#idleOk').focus(); } });
+
+/* ================= EVENTOS ================= */
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-go],[data-act],[data-art],[data-ans],[data-q],[data-cat],[data-ck]'); if(!el) return;
+  var d=el.dataset;
+  if(d.go){ if(d.go==='termo'&&S.view==='emerg'){} show(d.go); return; }
+  if(d.art){ openArt(d.art); return; }
+  if(d.ans){ answer(d.ans); return; }
+  if(d.q){ S.quick = (S.quick===d.q)?null:d.q; renderQuick(); activity(); return; }
+  if(d.cat){ S.cat=d.cat; renderMap(); return; }
+  if(d.ck!==undefined){ var i=+d.ck; if(S.check[i]) delete S.check[i]; else S.check[i]=1; renderCheck(); activity(); return; }
+  switch(d.act){
+    case 'startQuiz': startQuiz(); break;
+    case 'openQuick': show('quick'); break;
+    case 'qBack': if(S.qi>0){ S.qi--; renderQ(); } break;
+    case 'goHelp': S.quizOn=S.quizOn; $('#emgCont').hidden=!S.quizOn; show('emerg'); break;
+    case 'emgContinue': if(S.qi>=QS.length) showResult(); else { renderQ(); show('quiz'); } break;
+    case 'wipeHome': wipeHome(); break;
+    case 'ckClear': S.check={}; renderCheck(); break;
+    case 'copyTrust': copyTrust(); break;
+  }
+});
+
+renderHome(); renderContacts(); show('home');
+})();
+</script>
+</body>
+</html>
